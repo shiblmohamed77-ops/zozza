@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zozza ❤</title>
+<meta name="claude:search" content="Romantic Arabic memories website with a password gate, falling petals, blooming roses, a timeline of dates, a days-together counter and a love letter.">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fbe4ea;--ink:#4a0f2a;--rose:#c2185b;--card:#fff7f9;--leaf:#4f7a5a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#2a0717;--ink:#ffe3ec;--rose:#ff6f9f;--card:#430f27;--leaf:#8fbf9a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#2a0717;--ink:#ffe3ec;--rose:#ff6f9f;--card:#430f27;--leaf:#8fbf9a}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:18px/1.9 Tajawal,sans-serif;text-align:center;overflow-x:hidden}
+h1,h2{font-family:'Aref Ruqaa',serif;color:var(--rose);margin:.2em 0;line-height:1.5}
+h1{font-size:clamp(3rem,16vw,6rem)}
+main,#gate{max-width:560px;margin:auto;padding:32px 20px;position:relative;z-index:1}
+input,button{font:inherit;border-radius:30px;border:2px solid var(--rose);padding:10px 20px;max-width:100%}
+input{background:var(--card);color:var(--ink);text-align:center;display:block;margin:12px auto}
+button{background:var(--rose);color:var(--bg);cursor:pointer;font-weight:700}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(10px)}75%{transform:translateX(-10px)}}
+.flower{font-size:90px;display:inline-block;animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.15) rotate(6deg)}}
+.m{background:var(--card);border-radius:80px 80px 24px 24px;padding:26px 20px;margin:0 auto;opacity:0;transform:scale(.6) rotate(-6deg);transition:.9s cubic-bezier(.3,1.5,.5,1)}
+.m.on{opacity:1;transform:none}
+.stem{width:3px;height:70px;background:var(--leaf);margin:auto;position:relative}
+.stem:after{content:"🌹";position:absolute;top:14px;left:-13px}
+#days{font:700 4rem 'Aref Ruqaa',serif;color:var(--rose)}
+.p{position:fixed;top:-40px;z-index:0;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(60px,110vh) rotate(360deg)}}
+[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.p{display:none}}
+</style>
+</head>
+<body>
+<div id="gate">
+  <div class="flower">🌹</div>
+  <h2>المكان ده بتاع Zozza بس</h2>
+  <p>اكتبي اليوم اللي عرفتك فيه</p>
+  <input id="pw" inputmode="numeric" placeholder="يوم/شهر/سنة" aria-label="الباسورد">
+  <button id="go">افتحي قلبي</button>
+  <p id="err" role="alert"></p>
+</div>
+<main id="site" hidden>
+  <div class="flower">💐</div>
+  <h1>Zozza</h1>
+  <p>حكايتنا من أول كلمة</p>
+  <div class="stem"></div>
+  <section class="m"><h2>28/10</h2><p>أول مرة اتكلمنا، ومن ساعتها الدنيا بقت أحلى 🌸</p></section>
+  <div class="stem"></div>
+  <section class="m"><h2>3/11</h2><p>اليوم اللي قلتلك فيه إني بحبك ❤️</p></section>
+  <div class="stem"></div>
+  <section class="m"><h2>20/9</h2><p>أول بوسة 💋</p></section>
+  <div class="stem"></div>
+  <section class="m"><p>بقالنا من يوم ما عرفتك</p><div id="days"></div><p>يوم، ولسه العمر كله</p></section>
+  <div class="stem"></div>
+  <section class="m">
+    <h2>رسالة ليكي</h2>
+    <button id="open">💌 افتحي الجواب</button>
+    <p id="letter" aria-live="polite"></p>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function petal(x){const p=document.createElement('span');p.className='p';p.textContent=['🌸','🌹','❤️','🌷'][Math.random()*4|0];p.style.left=(x??Math.random()*100)+'vw';p.style.fontSize=14+Math.random()*18+'px';p.style.animationDuration=4+Math.random()*5+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),9500)}
+setInterval(petal,450);
+function burst(){for(let i=0;i<40;i++)setTimeout(petal,i*40)}
+function enter(){
+  const v=$('pw').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');
+  if(v!=='28102022'){$('err').textContent='لأ يا قلبي، جربي تاني (مثال: يوم/شهر/سنة)';$('gate').classList.remove('shake');void $('gate').offsetWidth;$('gate').classList.add('shake');return}
+  $('gate').hidden=true;$('site').hidden=false;scrollTo(0,0);burst();
+  $('days').textContent=Math.floor((Date.now()-new Date(2022,9,28))/864e5);
+  const cards=[...document.querySelectorAll('.m')],stems=[...document.querySelectorAll('.stem')];
+  [...cards,...stems].forEach(e=>e.hidden=true);
+  const hint=document.createElement('p');hint.textContent='دوسي على الشاشة 👆';$('site').appendChild(hint);
+  let n=0;
+  function next(e){
+    if(n>=cards.length||e.target.closest('button'))return;
+    const c=cards[n];stems[n].hidden=false;c.hidden=false;void c.offsetWidth;c.classList.add('on');
+    c.scrollIntoView({behavior:'smooth',block:'center'});petal();petal();
+    if(++n===cards.length)hint.remove();
+  }
+  setTimeout(()=>document.addEventListener('click',next));
+}
+$('go').onclick=enter;
+$('pw').onkeydown=e=>{if(e.key==='Enter')enter()};
+$('open').onclick=()=>{
+  $('open').hidden=true;burst();
+  const t=[...'بحبك يا روح قلبي، ربنا يخليكي ليا وميحرمنيش منك أبدًا، ونفضل على طول مع بعض، وقارفين بعض كدة على طول 😂❤️'];let i=0;
+  const k=setInterval(()=>{$('letter').textContent+=t[i++];if(i>=t.length)clearInterval(k)},60);
+};
+</script>
+</body>
+</html>
